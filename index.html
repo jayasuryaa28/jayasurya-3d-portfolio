@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAYASURYA.EXE · 3D Three.js + TypeScript Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+</head>
+<body class="crt-active">
+  <!-- Boot Screen -->
+  <div id="boot-screen" class="boot-screen" aria-label="Boot Screen">
+    <div class="boot-inner">
+      <div class="boot-badge">THREE.JS + TYPESCRIPT · PUDUCHERRY, INDIA</div>
+      <h1 class="boot-logo">JAYASURYA.EXE</h1>
+      <div class="boot-bar-outer">
+        <div id="boot-bar-fill" class="boot-bar-fill"></div>
+      </div>
+      <p class="boot-hint">no clicks, no buttons. just scroll. (3D WebGL)</p>
+    </div>
+  </div>
+
+  <!-- CRT & VHS Overlays -->
+  <div id="crt-overlay" class="crt-overlay" aria-hidden="true"></div>
+  <div id="vhs-overlay" class="vhs-overlay hidden" aria-hidden="true">
+    <div class="vhs-text">REW &lt;&lt; &nbsp; -10 YRS</div>
+    <div class="vhs-sub">LOADING ORIGIN MEMORY...</div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+      <div id="modal-cat" class="modal-cat">CATEGORY</div>
+      <h3 id="modal-title" class="modal-title">PROJECT NAME</h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-features-wrap" class="modal-section">
+        <div class="modal-sub">KEY FEATURES</div>
+        <ul id="modal-features" class="modal-list"></ul>
+      </div>
+      <div class="modal-section">
+        <div class="modal-sub">TECHNOLOGIES</div>
+        <div id="modal-tech" class="chip-row"></div>
+      </div>
+      <p id="modal-vision" class="modal-vision"></p>
+      <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="pixel-link hidden">OPEN LIVE PROJECT ↗</a>
+    </div>
+  </div>
+
+  <!-- Fixed 3D Stage -->
+  <div id="stage" class="stage">
+    <div id="three-root" class="three-root"></div>
+
+    <!-- Persistent Top HUD -->
+    <header class="hud-top">
+      <div class="hud-left">
+        <div class="level-card">
+          <div id="hud-level-label" class="level-label">LEVEL 00 · HERO</div>
+          <div id="hud-level-title" class="level-title">PUDUCHERRY 3D NIGHTS</div>
+        </div>
+        <div class="dialogue-box">
+          <span id="hud-mood" class="mood-tag">(hi there!)</span>
+          <span id="hud-dialogue" class="dialogue-text">Welcome to JAYASURYA.EXE [3D EDITION]! Scroll or use ← → + Space.</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <nav class="level-nav" aria-label="Levels">
+          <button class="lvl-btn active" data-target="0" title="Hero">0</button>
+          <button class="lvl-btn" data-target="0.13" title="Level 1: Roots & Leadership">1</button>
+          <button class="lvl-btn" data-target="0.23" title="Level 2: Academy">2</button>
+          <button class="lvl-btn" data-target="0.33" title="Level 3: 3D AI Lab">3</button>
+          <button class="lvl-btn danger" data-target="0.44" title="Level 4: Game Over?">4</button>
+          <button class="lvl-btn" data-target="0.54" title="Level 5: 10 Projects">5</button>
+          <button class="lvl-btn" data-target="0.69" title="Level 6: QSIL Research">6</button>
+          <button class="lvl-btn" data-target="0.81" title="Level 7: Certifications & Services">7</button>
+          <button class="lvl-btn" data-target="0.92" title="Level 8: Press Start">8</button>
+        </nav>
+
+        <div class="status-strip">
+          <div id="hearts-box" class="hearts-box" aria-label="Health">
+            <span class="heart full">♥</span>
+            <span class="heart full">♥</span>
+            <span class="heart full">♥</span>
+          </div>
+          <div id="skills-counter" class="skills-counter">SKILLS 0/12</div>
+          <div id="coins-counter" class="skills-counter" style="color: var(--gold);">COINS 0</div>
+          <button id="snd-toggle" class="hud-toggle" aria-pressed="false">SND: OFF</button>
+          <button id="crt-toggle" class="hud-toggle active" aria-pressed="true">CRT: ON</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Safe Zone DOM Overlays -->
+    <main id="scene-overlay" class="scene-overlay">
+      <section id="panel-hero" class="overlay-panel hero-panel">
+        <div class="hero-tag">PLAYER 1 · THREE.JS + TYPESCRIPT</div>
+        <h2 class="hero-name">JAYASURYA</h2>
+        <div class="hero-role">FULL-STACK DEVELOPER | AI DEVELOPER | CREATIVE TECHNOLOGIST</div>
+        <p class="hero-tagline">"Building Intelligent Experiences Through Code, Creativity &amp; Innovation."</p>
+
+        <div class="stat-grid">
+          <div class="stat-box border-green">
+            <div class="stat-val">10 PROJECTS</div>
+            <div class="stat-lbl">AI · 3D · Full-Stack</div>
+          </div>
+          <div class="stat-box border-gold">
+            <div class="stat-val">QSIL LAW</div>
+            <div class="stat-lbl">Published Research</div>
+          </div>
+          <div class="stat-box border-cyan">
+            <div class="stat-val">B.TECH CSE</div>
+            <div class="stat-lbl">RGCET · 7 Certs</div>
+          </div>
+          <div class="stat-box border-pink">
+            <div class="stat-val">PUDUCHERRY</div>
+            <div class="stat-lbl" id="local-time">INDIA · IST</div>
+          </div>
+        </div>
+
+        <div class="scroll-cue">
+          <span class="blink">▼</span> SCROLL · OR USE ← → &amp; SPACE TO JUMP <span class="blink">▼</span>
+        </div>
+      </section>
+
+      <section id="panel-projects" class="overlay-panel projects-panel hidden">
+        <div class="panel-header">
+          <span class="badge-gold">ARCADE STREET · 10 PROJECTS &amp; INNOVATIONS</span>
+          <div class="filter-row">
+            <button class="filter-btn active" data-filter="ALL">ALL (10)</button>
+            <button class="filter-btn" data-filter="AI">AI</button>
+            <button class="filter-btn" data-filter="WEB">WEB/3D</button>
+            <button class="filter-btn" data-filter="OTHER">MOBILE/EXP</button>
+          </div>
+        </div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </section>
+
+      <section id="panel-qsil" class="overlay-panel qsil-panel hidden">
+        <div class="panel-header">
+          <span class="badge-purple">THEORETICAL PHYSICS · QUANTUM FIELD THEORY</span>
+          <a href="https://doi.org/10.5281/zenodo.22996262" target="_blank" rel="noopener noreferrer" class="pixel-link">
+            DOI: 10.5281/zenodo.22996262 ↗
+          </a>
+        </div>
+        <h2 class="qsil-title">QUANTUM SPACETIME INTERLOCK LAW (QSIL)</h2>
+        <p class="qsil-desc">
+          A proposed theoretical research framework exploring a mathematical relationship between spacetime geometry,
+          stress-energy distributions and controllable quantum-field configurations.
+        </p>
+        <div class="qsil-steps">
+          <div class="q-step"><span>01</span> Define target spacetime geometry</div>
+          <div class="q-step"><span>02</span> Determine stress-energy distribution</div>
+          <div class="q-step"><span>03</span> Explore quantum-field configurations</div>
+          <div class="q-step"><span>04</span> Evaluate stability &amp; causality constraints</div>
+        </div>
+        <div class="qsil-tags">
+          <span class="chip">Spacetime Geometry</span>
+          <span class="chip">Wormhole Modelling</span>
+          <span class="chip">Stress-Energy</span>
+          <span class="chip">Causality Analysis</span>
+        </div>
+        <div class="qsil-note">
+          <strong>Note:</strong> Proposed theoretical framework — mathematical investigations do not demonstrate physical existence of wormholes or time travel.
+        </div>
+      </section>
+
+      <section id="panel-certs" class="overlay-panel certs-panel hidden">
+        <div class="panel-header">
+          <span class="badge-gold">TROPHY ROOM · 7 CERTIFICATIONS &amp; 5 SERVICES</span>
+          <a href="https://jayasuryaa28.github.io/magicalportfolio/" target="_blank" rel="noopener noreferrer" class="pixel-link">
+            MAGICAL PORTFOLIO ↗
+          </a>
+        </div>
+        <div class="certs-layout">
+          <div>
+            <h3 class="sub-head">CERTIFICATIONS &amp; LEADERSHIP</h3>
+            <div id="certs-list" class="certs-list"></div>
+          </div>
+          <div>
+            <h3 class="sub-head">WHAT I BUILD (SERVICES)</h3>
+            <div id="services-list" class="services-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-contact" class="overlay-panel contact-panel hidden">
+        <div class="contact-badge">PLAYER 2, ARE YOU READY?</div>
+        <h2 class="contact-title">PRESS START</h2>
+        <p class="contact-copy">
+          Got an AI idea, a full-stack product, or an interactive 3D site? Let's build the next level together.
+        </p>
+
+        <div class="quest-label">SELECT YOUR QUEST:</div>
+        <div class="quest-row">
+          <button class="quest-btn" data-quest="Full-Stack Web App">BUILD A WEB APP</button>
+          <button class="quest-btn" data-quest="AI-Powered App">AI INTEGRATION</button>
+          <button class="quest-btn" data-quest="Interactive 3D Experience">3D EXPERIENCE</button>
+          <button class="quest-btn" data-quest="Mobile App">MOBILE APP</button>
+        </div>
+
+        <div class="cta-row">
+          <a id="email-cta" href="mailto:jayasurya28806@gmail.com?subject=Quest%3A%20Let's%20Build%20Together" class="cta-btn cta-gold">EMAIL ME</a>
+          <a href="https://www.linkedin.com/in/jayasurya-m-a88401306/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-blue">LINKEDIN</a>
+          <a href="https://jayasuryaa28.github.io/magicalportfolio/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-green">PORTFOLIO</a>
+          <a href="https://doi.org/10.5281/zenodo.22996262" target="_blank" rel="noopener noreferrer" class="cta-btn cta-purple">QSIL DOI</a>
+        </div>
+
+        <div class="contact-meta">
+          jayasurya28806@gmail.com · Puducherry, India · THANKS FOR PLAYING · SCROLL UP TO REPLAY
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom HUD -->
+    <footer class="hud-bottom">
+      <div class="inventory-wrap">
+        <span class="inv-label">INVENTORY:</span>
+        <div id="inventory-bar" class="inventory-bar">
+          <span class="inv-empty">Scroll to collect 3D skill orbs...</span>
+        </div>
+      </div>
+      <div class="scroll-progress-wrap">
+        <span id="scroll-pct" class="scroll-pct">SCROLL 0%</span>
+        <div class="progress-segments" id="progress-segments"></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="scroll-track" class="scroll-track" aria-hidden="true"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
